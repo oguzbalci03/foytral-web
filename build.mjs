@@ -25,15 +25,15 @@ const copy = (rel) => {
     return;
   }
   fs.mkdirSync(path.dirname(dst), { recursive: true });
-  if (rel.endsWith('.html')) {
-    let html = fs.readFileSync(src, 'utf8');
-    for (const [k, v] of Object.entries(cfg)) if (k.startsWith('__')) html = html.split(k).join(String(v));
-    const left = html.match(/__[A-Z][A-Z0-9_]+__/g);
+  if (rel.endsWith('.html') || rel.endsWith('.xml') || rel.endsWith('.txt')) {
+    let text = fs.readFileSync(src, 'utf8');
+    for (const [k, v] of Object.entries(cfg)) if (k.startsWith('__')) text = text.split(k).join(String(v));
+    const left = text.match(/__[A-Z][A-Z0-9_]+__/g);
     if (left) { console.error(`DERLEME DURDU: ${rel} içinde doldurulmamış yer tutucu: ${[...new Set(left)].join(', ')}`); process.exit(1); }
-    fs.writeFileSync(dst, html);
+    fs.writeFileSync(dst, text);
   } else fs.copyFileSync(src, dst);
 };
-for (const rel of ['index.html', 'assets', 'public-legal']) copy(rel);
+for (const rel of ['index.html', '404.html', 'robots.txt', 'sitemap.xml', 'assets', 'public-legal']) copy(rel);
 fs.writeFileSync(path.join(dist, 'CNAME'), new URL(cfg.__LEGAL_WEBSITE_URL__).hostname + '\n');
 fs.writeFileSync(path.join(dist, '.nojekyll'), '');
 console.log(`FOYTRAL web derlendi → dist/ (${cfgFile})`);

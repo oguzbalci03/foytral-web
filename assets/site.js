@@ -33,6 +33,6 @@
     entries.forEach(function (en) {
       if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
     });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  }, { rootMargin: '80px 0px 80px 0px', threshold: 0.01 });
   items.forEach(function (el) { io.observe(el); });
 })();

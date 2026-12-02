@@ -25,9 +25,9 @@
   --warn-bg: rgba(213, 107, 255, 0.12);
   --line: rgba(52, 41, 79, 0.75);
   --glass: rgba(17, 16, 36, 0.72);
-  --radius: 22px;
-  --radius-sm: 14px;
-  --shadow: 0 30px 80px -40px rgba(145, 60, 255, 0.55);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --shadow: 0 26px 70px -38px rgba(145, 60, 255, 0.48);
   --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: "Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --header-h: 64px;
@@ -347,18 +347,25 @@ a.soon-badge:hover { color: var(--text); transform: translateY(-2px); border-col
 
 .divider { height: 1px; border: 0; margin: 0; background: linear-gradient(90deg, transparent, var(--border), transparent); }
 
-/* Slogan şeridi */
-.ticker { border-block: 1px solid var(--line); background: rgba(17, 16, 36, 0.55); overflow: hidden; }
-.ticker-track {
-  display: flex; gap: 28px; width: max-content; padding: 16px 0;
-  animation: ticker 38s linear infinite;
+/* Yetenek ve disiplin şeridi (sabit, erişilebilir) */
+.discipline-bar {
+  border-block: 1px solid var(--line);
+  background: rgba(17, 16, 36, 0.65);
+  padding: 16px 0;
 }
-.ticker-track span {
-  display: inline-flex; align-items: center; gap: 28px; white-space: nowrap;
-  font-family: var(--font-display); font-weight: 700; font-size: 18px; color: var(--muted);
+.discipline-list {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px;
+  list-style: none; margin: 0; padding: 0;
 }
-.ticker-track span::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--primary); }
-@keyframes ticker { to { transform: translateX(-50%); } }
+.discipline-list li {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--font-display); font-weight: 700; font-size: 15px;
+  color: var(--muted); letter-spacing: -0.01em;
+}
+.discipline-list li::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%; flex: none;
+  background: var(--accent); opacity: 0.85;
+}
 
 /* Özellik kartları (bento) */
 .feature-grid { display: grid; gap: 14px; }
@@ -470,7 +477,12 @@ a.soon-badge:hover { color: var(--text); transform: translateY(-2px); border-col
   mask-image: linear-gradient(120deg, transparent 40%, #000);
 }
 .play-card h2 { margin-bottom: 10px; }
-.play-card p { color: var(--muted); margin: 0; max-width: 36em; }
+.play-card p { color: var(--muted); margin: 0; max-width: 38em; }
+.play-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.play-actions .btn-ghost { min-height: 60px; }
+@media (max-width: 559px) {
+  .play-actions > * { flex: 1 1 100%; justify-content: center; }
+}
 .play-card .brand-tile {
   width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center;
   background: #120F26; border: 1px solid var(--border);
@@ -551,7 +563,15 @@ a.soon-badge:hover { color: var(--text); transform: translateY(-2px); border-col
 .legal-doc .card p, .legal-doc .card li { max-width: 68ch; line-height: 1.68; font-size: 16.5px; }
 .legal-doc .muted { color: #CBC4DE; }
 .legal-doc .card p:last-child { margin-bottom: 0; }
-.legal-doc ul { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
+.legal-meta {
+  display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px;
+  font-size: 14px; color: var(--muted);
+}
+.legal-meta span { display: inline-flex; align-items: center; gap: 6px; }
+.legal-meta strong { color: var(--text); font-weight: 600; }
+.legal-doc a[href^="mailto:"] { font-weight: 600; text-decoration: underline; }
+.legal-doc ul { margin: 0 0 12px; padding-left: 1.2em; display: grid; gap: 8px; }
+.legal-doc ul:last-child { margin-bottom: 0; }
 .legal-doc ul li::marker { color: var(--accent); }
 .legal-doc .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); overflow-wrap: anywhere; }
 .legal-doc .grid > div { padding: 14px 16px; border-radius: 14px; background: rgba(26, 23, 50, 0.7); border: 1px solid var(--line); }
@@ -660,23 +680,22 @@ button.secondary:hover { background: rgba(213, 107, 255, 0.2); }
 .reassure li { display: flex; gap: 10px; align-items: flex-start; color: var(--muted); font-size: 14.5px; }
 .reassure svg { width: 18px; height: 18px; flex: none; margin-top: 3px; color: var(--accent); }
 
-/* ---------- Görünme animasyonu ---------- */
-.hero-in { animation: rise .8s cubic-bezier(.2, .7, .2, 1) both; }
-.hero-in-2 { animation-delay: .08s; }
-.hero-in-3 { animation-delay: .16s; }
-.hero-in-4 { animation-delay: .26s; }
-@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+/* ---------- Görünme animasyonu (LCP engellemez) ---------- */
+.hero-in { animation: rise .35s cubic-bezier(.2, .7, .2, 1) both; }
+.hero-in-2 { animation-delay: 0s; }
+.hero-in-3 { animation-delay: 0s; }
+.hero-in-4 { animation-delay: 0s; }
+@keyframes rise { from { opacity: 1; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .hero-stage.hero-in .phone-front { animation: float-a 7s ease-in-out 1s infinite; }
 @keyframes float-a { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
 
-.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .35s ease, transform .35s cubic-bezier(.2, .7, .2, 1); }
 .js .reveal.is-in { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal { opacity: 1; transform: none; }
-  .ticker-track { animation: none; }
 }
 
 /* ---------- Kırılımlar ---------- */
@@ -710,16 +729,16 @@ button.secondary:hover { background: rgba(213, 107, 255, 0.2); }
   .hero-stage .phone-back { --pw: 256px; transform: translateX(-46%) translateY(30px) rotate(-8deg); }
   .section { padding: 110px 0; }
   .feature-grid { grid-template-columns: repeat(6, 1fr); gap: 16px; }
-  .feature { grid-column: span 2; padding: 30px 28px 28px; display: block; }
+  .feature { grid-column: span 2; padding: 28px 26px 26px; display: block; }
   .feature h3 { margin: 20px 0 8px; }
   .feature p { margin-top: 0 !important; }
-  .feature.feature-wide { grid-column: span 3; }
-  .spotlight { grid-template-columns: 1fr 1fr; gap: 64px; padding: 90px 0; }
+  .feature.feature-wide { grid-column: span 2; }
+  .spotlight { grid-template-columns: 1fr 1fr; gap: 64px; padding: 84px 0; }
   .spotlight.flip .spot-media { order: 2; }
-  .spot-media .phone { --pw: 300px; }
-  .gallery { justify-content: safe center; padding-bottom: 60px; }
-  .gallery .phone { --pw: 200px; }
-  .gallery li:nth-child(even) { transform: translateY(36px); }
+  .spot-media .phone { --pw: 290px; }
+  .gallery { justify-content: safe center; padding-bottom: 44px; }
+  .gallery .phone { --pw: 196px; }
+  .gallery li:nth-child(even) { transform: translateY(20px); }
   .gallery-hint { display: none; }
   .trust-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .play-card { grid-template-columns: auto 1fr auto; align-items: center; gap: 30px; padding: 48px 52px; }
@@ -735,131 +754,25 @@ button.secondary:hover { background: rgba(213, 107, 255, 0.2); }
   .gallery .phone { --pw: 210px; }
 }
 
-/* Bölüm aralıkları ince ayar */
+/* Bölüm aralıkları ve 404 görünümü */
 #guven { padding-bottom: 24px; }
 @media (min-width: 900px) { #guven { padding-bottom: 40px; } #google-play { padding-top: 60px; } }
 
-/* ---------- Uzay arka planı: kayan yıldızlar (yalnız CSS, transform animasyonu) ---------- */
-body { background: transparent; }
-html::before, body::before {
-  content: ""; position: fixed; left: 0; right: 0; top: 0; height: calc(100vh + 600px); z-index: -1;
-  pointer-events: none; will-change: transform; background-repeat: repeat;
+.not-found {
+  padding: 84px 0 72px;
+  min-height: calc(100vh - var(--header-h) - 240px);
+  display: grid;
+  align-items: center;
 }
-html::before {
-  background-image:
-    radial-gradient(1.3px 1.3px at 231px 286px, rgba(184,176,207,.7), transparent),
-    radial-gradient(1.3px 1.3px at 231px 260px, rgba(213,107,255,.65), transparent),
-    radial-gradient(1.3px 1.3px at 97px 94px, rgba(213,107,255,.65), transparent),
-    radial-gradient(1.3px 1.3px at 243px 322px, rgba(213,107,255,.65), transparent),
-    radial-gradient(1.3px 1.3px at 406px 95px, rgba(249,247,255,.75), transparent),
-    radial-gradient(1.3px 1.3px at 228px 155px, rgba(249,247,255,.75), transparent),
-    radial-gradient(1.3px 1.3px at 46px 275px, rgba(213,107,255,.65), transparent),
-    radial-gradient(1.3px 1.3px at 324px 21px, rgba(213,107,255,.65), transparent),
-    radial-gradient(1.3px 1.3px at 202px 231px, rgba(213,107,255,.65), transparent),
-    radial-gradient(1.3px 1.3px at 378px 315px, rgba(213,107,255,.65), transparent),
-    radial-gradient(1.3px 1.3px at 80px 319px, rgba(249,247,255,.75), transparent),
-    radial-gradient(1.3px 1.3px at 270px 32px, rgba(249,247,255,.75), transparent),
-    radial-gradient(1.3px 1.3px at 18px 97px, rgba(249,247,255,.75), transparent),
-    radial-gradient(1.3px 1.3px at 307px 15px, rgba(184,176,207,.7), transparent),
-    radial-gradient(1.3px 1.3px at 167px 225px, rgba(213,107,255,.65), transparent),
-    radial-gradient(1.3px 1.3px at 100px 265px, rgba(249,247,255,.75), transparent),
-    radial-gradient(1.3px 1.3px at 327px 150px, rgba(184,176,207,.7), transparent),
-    radial-gradient(1.3px 1.3px at 2px 339px, rgba(249,247,255,.75), transparent),
-    radial-gradient(1.3px 1.3px at 234px 335px, rgba(184,176,207,.7), transparent),
-    radial-gradient(1.3px 1.3px at 208px 282px, rgba(249,247,255,.75), transparent),
-    radial-gradient(1.3px 1.3px at 362px 130px, rgba(184,176,207,.7), transparent),
-    radial-gradient(1.3px 1.3px at 388px 117px, rgba(213,107,255,.65), transparent),
-    radial-gradient(1.3px 1.3px at 147px 15px, rgba(249,247,255,.75), transparent),
-    radial-gradient(1.3px 1.3px at 288px 392px, rgba(249,247,255,.75), transparent),
-    radial-gradient(1.3px 1.3px at 205px 55px, rgba(184,176,207,.7), transparent),
-    radial-gradient(1.3px 1.3px at 197px 34px, rgba(249,247,255,.75), transparent),
-    radial-gradient(1.3px 1.3px at 350px 0px, rgba(249,247,255,.75), transparent),
-    radial-gradient(1.3px 1.3px at 107px 26px, rgba(184,176,207,.7), transparent),
-    radial-gradient(1.3px 1.3px at 192px 362px, rgba(184,176,207,.7), transparent),
-    radial-gradient(1.3px 1.3px at 214px 37px, rgba(213,107,255,.65), transparent),
-    radial-gradient(1.3px 1.3px at 322px 101px, rgba(213,107,255,.65), transparent),
-    radial-gradient(1.3px 1.3px at 138px 172px, rgba(249,247,255,.75), transparent),
-    radial-gradient(1.3px 1.3px at 159px 170px, rgba(249,247,255,.75), transparent),
-    radial-gradient(1.3px 1.3px at 209px 388px, rgba(249,247,255,.75), transparent),
-    radial-gradient(1.3px 1.3px at 68px 126px, rgba(213,107,255,.65), transparent),
-    radial-gradient(1.3px 1.3px at 51px 5px, rgba(249,247,255,.75), transparent),
-    radial-gradient(1.3px 1.3px at 238px 408px, rgba(184,176,207,.7), transparent),
-    radial-gradient(1.3px 1.3px at 90px 349px, rgba(213,107,255,.65), transparent),
-    radial-gradient(1.3px 1.3px at 96px 229px, rgba(213,107,255,.65), transparent),
-    radial-gradient(1.3px 1.3px at 97px 374px, rgba(249,247,255,.75), transparent),
-    radial-gradient(1.3px 1.3px at 214px 329px, rgba(184,176,207,.7), transparent),
-    radial-gradient(1.3px 1.3px at 59px 202px, rgba(184,176,207,.7), transparent),
-    radial-gradient(1.3px 1.3px at 108px 0px, rgba(184,176,207,.7), transparent),
-    radial-gradient(1.3px 1.3px at 411px 303px, rgba(184,176,207,.7), transparent),
-    radial-gradient(1.3px 1.3px at 10px 107px, rgba(249,247,255,.75), transparent),
-    radial-gradient(1.3px 1.3px at 201px 308px, rgba(213,107,255,.65), transparent),
-    radial-gradient(1.3px 1.3px at 295px 51px, rgba(249,247,255,.75), transparent),
-    radial-gradient(1.3px 1.3px at 74px 109px, rgba(184,176,207,.7), transparent),
-    radial-gradient(1.3px 1.3px at 132px 4px, rgba(213,107,255,.65), transparent),
-    radial-gradient(1.3px 1.3px at 168px 151px, rgba(184,176,207,.7), transparent),
-    radial-gradient(1.3px 1.3px at 37px 38px, rgba(249,247,255,.75), transparent),
-    radial-gradient(1.3px 1.3px at 106px 298px, rgba(213,107,255,.65), transparent),
-    radial-gradient(1.3px 1.3px at 124px 7px, rgba(213,107,255,.65), transparent),
-    radial-gradient(1.3px 1.3px at 188px 190px, rgba(213,107,255,.65), transparent),
-    radial-gradient(1.3px 1.3px at 232px 65px, rgba(213,107,255,.65), transparent),
-    radial-gradient(1.3px 1.3px at 247px 294px, rgba(249,247,255,.75), transparent),
-    radial-gradient(1.3px 1.3px at 197px 93px, rgba(213,107,255,.65), transparent),
-    radial-gradient(1.3px 1.3px at 78px 159px, rgba(249,247,255,.75), transparent),
-    radial-gradient(1.3px 1.3px at 418px 312px, rgba(249,247,255,.75), transparent),
-    radial-gradient(1.3px 1.3px at 371px 97px, rgba(249,247,255,.75), transparent);
-  background-size: 420px 420px;
-  animation: stars-drift-far 60s linear infinite;
-  opacity: 1;
+.not-found-card {
+  max-width: 640px;
+  margin-inline: auto;
+  padding: 36px 28px;
+  border-radius: 22px;
+  background: radial-gradient(90% 120% at 100% 0%, rgba(145, 60, 255, 0.25), transparent 62%), linear-gradient(165deg, #1C1838, #111024);
+  border: 1px solid var(--border);
+  text-align: center;
 }
-body::before {
-  background-image:
-    radial-gradient(2.2px 2.2px at 201px 397px, rgba(213,107,255,.9), transparent),
-    radial-gradient(2.2px 2.2px at 80px 431px, rgba(249,247,255,.95), transparent),
-    radial-gradient(2.2px 2.2px at 106px 111px, rgba(249,247,255,.95), transparent),
-    radial-gradient(2.2px 2.2px at 524px 261px, rgba(249,247,255,.95), transparent),
-    radial-gradient(2.2px 2.2px at 401px 263px, rgba(213,107,255,.9), transparent),
-    radial-gradient(2.2px 2.2px at 502px 300px, rgba(145,60,255,.9), transparent),
-    radial-gradient(2.2px 2.2px at 179px 70px, rgba(249,247,255,.95), transparent),
-    radial-gradient(2.2px 2.2px at 233px 490px, rgba(145,60,255,.9), transparent),
-    radial-gradient(2.2px 2.2px at 75px 286px, rgba(249,247,255,.95), transparent),
-    radial-gradient(2.2px 2.2px at 208px 16px, rgba(249,247,255,.95), transparent),
-    radial-gradient(2.2px 2.2px at 275px 421px, rgba(213,107,255,.9), transparent),
-    radial-gradient(2.2px 2.2px at 255px 61px, rgba(249,247,255,.95), transparent),
-    radial-gradient(2.2px 2.2px at 180px 288px, rgba(213,107,255,.9), transparent),
-    radial-gradient(2.2px 2.2px at 543px 134px, rgba(249,247,255,.95), transparent),
-    radial-gradient(2.2px 2.2px at 370px 141px, rgba(213,107,255,.9), transparent),
-    radial-gradient(2.2px 2.2px at 338px 534px, rgba(145,60,255,.9), transparent),
-    radial-gradient(2.2px 2.2px at 143px 35px, rgba(249,247,255,.95), transparent),
-    radial-gradient(2.2px 2.2px at 486px 366px, rgba(145,60,255,.9), transparent),
-    radial-gradient(2.2px 2.2px at 319px 34px, rgba(249,247,255,.95), transparent),
-    radial-gradient(2.2px 2.2px at 76px 493px, rgba(249,247,255,.95), transparent),
-    radial-gradient(2.2px 2.2px at 318px 326px, rgba(249,247,255,.95), transparent),
-    radial-gradient(2.2px 2.2px at 74px 77px, rgba(213,107,255,.9), transparent),
-    radial-gradient(2.2px 2.2px at 559px 376px, rgba(145,60,255,.9), transparent),
-    radial-gradient(2.2px 2.2px at 45px 132px, rgba(213,107,255,.9), transparent),
-    radial-gradient(2.2px 2.2px at 360px 86px, rgba(145,60,255,.9), transparent),
-    radial-gradient(2.2px 2.2px at 484px 79px, rgba(213,107,255,.9), transparent);
-  background-size: 560px 560px;
-  animation: stars-drift-mid 36s linear infinite, stars-twinkle 6s ease-in-out infinite alternate;
-}
-body::after {
-  content: ""; position: fixed; z-index: -1; pointer-events: none;
-  top: 12vh; left: -20vw; width: 140px; height: 2px; border-radius: 2px;
-  background: linear-gradient(90deg, transparent, rgba(213,107,255,.0) 10%, rgba(249,247,255,.95));
-  box-shadow: 0 0 12px rgba(213,107,255,.8);
-  transform: rotate(-24deg); opacity: 0;
-  animation: shooting-star 8s ease-in 2s infinite;
-}
-@keyframes stars-drift-far { from { transform: translate3d(0,0,0); } to { transform: translate3d(0,-420px,0); } }
-@keyframes stars-drift-mid { from { transform: translate3d(0,0,0); } to { transform: translate3d(0,-560px,0); } }
-@keyframes stars-twinkle { from { opacity: .7; } to { opacity: 1; } }
-@keyframes shooting-star {
-  0% { opacity: 0; translate: 0 0; }
-  2% { opacity: 1; }
-  9% { opacity: 0; translate: 75vw 34vh; }
-  100% { opacity: 0; translate: 75vw 34vh; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html::before, body::before { animation: none !important; }
-  body::after { display: none; }
-}
+.not-found-card h1 { font-size: clamp(32px, 8vw, 52px); margin-bottom: 12px; }
+.not-found-card p { color: var(--muted); max-width: 44ch; margin-inline: auto; }
+.not-found-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }

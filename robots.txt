@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: __LEGAL_WEBSITE_URL__/sitemap.xml
