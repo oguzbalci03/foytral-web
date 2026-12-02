@@ -33,7 +33,7 @@ const copy = (rel) => {
     fs.writeFileSync(dst, text);
   } else fs.copyFileSync(src, dst);
 };
-for (const rel of ['index.html', '404.html', 'robots.txt', 'sitemap.xml', 'assets', 'public-legal']) copy(rel);
+for (const rel of ['index.html', '404.html', 'robots.txt', 'sitemap.xml', 'assets', 'public-legal', 'dogrula']) copy(rel);
 fs.writeFileSync(path.join(dist, 'CNAME'), new URL(cfg.__LEGAL_WEBSITE_URL__).hostname + '\n');
 fs.writeFileSync(path.join(dist, '.nojekyll'), '');
 console.log(`FOYTRAL web derlendi → dist/ (${cfgFile})`);

@@ -9,7 +9,7 @@ const files = [];
 (function walk(d) { for (const n of fs.readdirSync(d)) { const p = path.join(d, n); fs.statSync(p).isDirectory() ? walk(p) : files.push(p); } })(dist);
 
 const htmls = files.filter((f) => f.endsWith('.html'));
-ok(htmls.length === 10, `10 HTML sayfası var (${htmls.length})`);
+ok(htmls.length === 11, `11 HTML sayfası var (${htmls.length})`);
 ok(fs.existsSync(path.join(dist, 'robots.txt')), 'robots.txt var');
 ok(fs.existsSync(path.join(dist, 'sitemap.xml')), 'sitemap.xml var');
 ok(fs.existsSync(path.join(dist, 'CNAME')), 'CNAME var');
@@ -53,6 +53,12 @@ ok(!/\d[\d.,]*\s*\+?\s*(kullanıcı|indirme|yorum|puan|üye)/i.test(home) && !/�
 ok(/Google Play’de yakında/.test(home), 'ana sayfa: Google Play yakında alanı');
 ok(home.includes('"@type": "Organization"') && home.includes('"@type": "SoftwareApplication"'), 'ana sayfa: JSON-LD yapılandırılmış veri');
 for (const f of ['Spor haritası', 'Antrenör bulma', 'Topluluk', 'Canlı koşu', 'FOYTRAL Fit']) ok(home.includes(f), `ana sayfa özelliği: ${f}`);
+
+const dog = fs.readFileSync(path.join(dist, 'dogrula/index.html'), 'utf8');
+const dogJs = fs.readFileSync(path.join(dist, 'assets/dogrula.js'), 'utf8');
+ok(dog.includes('noindex') && dog.includes('no-referrer'), 'doğrulama sayfası: noindex + no-referrer');
+ok(dogJs.includes('history.replaceState') && !/fetch\(|XMLHttpRequest|localStorage|console\./.test(dogJs), 'doğrulama: belirteç adres çubuğundan silinir, hiçbir yere gönderilmez');
+ok(home.includes('assets/dogrula-yonlendir.js'), 'ana sayfa: doğrulama dönüşü /dogrula/ sayfasına aktarılır');
 
 const robots = fs.readFileSync(path.join(dist, 'robots.txt'), 'utf8');
 const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
