@@ -1,17 +1,17 @@
 {
   "android": {
-    "latestVersion": "4.2.0",
-    "latestVersionCode": 40200,
+    "latestVersion": "4.2.1",
+    "latestVersionCode": 40201,
     "minSupportedVersion": "3.94.2",
     "minSupportedVersionCode": 39420,
     "forceUpdate": false,
-    "releaseNotesTr": "FOYTRAL 4.2.0: Yenilenen profil ve vitrin, ana sayfada günün halkaları ve canlı öneriler, evde hızlı antrenmanlar, koşarken tahmini kalori ve adım.",
-    "releaseNotesEn": "FOYTRAL 4.2.0: New profile and showcase, daily rings and live suggestions on Home, quick home workouts, estimated calories and steps while running.",
+    "releaseNotesTr": "FOYTRAL 4.2.1: Ana sayfada yeni günlük halkalar, havaya göre öneri ve haftalık özet kartları, daha büyük profil kapağı. Gece bildirimleri sabaha ertelenir.",
+    "releaseNotesEn": "FOYTRAL 4.2.1: New daily rings on Home, weather-based tips and a weekly recap card, a larger profile cover. Night notifications wait until morning.",
     "storeUrl": "https://play.google.com/store/apps/details?id=com.foytral.app"
   },
   "ios": {
-    "latestVersion": "4.2.0",
-    "latestVersionCode": 40200,
-    "releaseNotesTr": "FOYTRAL 4.2.0 yenilemesi."
+    "latestVersion": "4.2.1",
+    "latestVersionCode": 40201,
+    "releaseNotesTr": "FOYTRAL 4.2.1 yenilemesi."
   }
 }
