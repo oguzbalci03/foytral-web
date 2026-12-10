@@ -684,7 +684,7 @@ button.secondary:hover { background: rgba(252, 165, 165, 0.2); }
   .hero-stage .phone-back { --pw: 244px; transform: translateX(-44%) translateY(26px) rotate(-7deg); }
   .section { padding: 84px 0; }
   .section.compact { padding: 72px 0; }
-  .bento-grid { grid-template-columns: repeat(3, 1fr); }
+  .bento-grid { grid-template-columns: repeat(4, 1fr); }
   .bento-card { padding: 26px 24px; }
   .screen-grid {
     display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
