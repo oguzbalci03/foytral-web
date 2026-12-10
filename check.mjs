@@ -14,6 +14,13 @@ ok(fs.existsSync(path.join(dist, 'robots.txt')), 'robots.txt var');
 ok(fs.existsSync(path.join(dist, 'sitemap.xml')), 'sitemap.xml var');
 ok(fs.existsSync(path.join(dist, 'CNAME')), 'CNAME var');
 ok(fs.existsSync(path.join(dist, '.nojekyll')), '.nojekyll var');
+const verPath = path.join(dist, 'app-version.json');
+ok(fs.existsSync(verPath), 'app-version.json var');
+if (fs.existsSync(verPath)) {
+  const verJson = JSON.parse(fs.readFileSync(verPath, 'utf8'));
+  ok(Boolean(verJson?.android?.latestVersion) && !/__/.test(String(verJson.android.latestVersion)), 'app-version.json: latestVersion dolu');
+  ok(Number(verJson?.android?.latestVersionCode) >= 40000, 'app-version.json: latestVersionCode >= 40000');
+}
 
 for (const f of htmls) {
   const rel = path.relative(dist, f);
@@ -33,7 +40,7 @@ for (const f of htmls) {
 }
 
 const css = fs.readFileSync(path.join(dist, 'assets/site.css'), 'utf8');
-for (const c of ['#080615', '#111024', '#1A1732', '#34294F', '#913CFF', '#D56BFF', '#F9F7FF', '#B8B0CF']) ok(css.toUpperCase().includes(c), `palet ${c}`);
+for (const c of ['#060709', '#0E1013', '#16191E', '#252A33', '#D2FF00', '#F5F7FA', '#9CA3AF']) ok(css.toUpperCase().includes(c), `palet ${c}`);
 
 const textFiles = files.filter((f) => /\.(html|css|xml|txt|js)$/.test(f));
 const allText = textFiles.map((f) => fs.readFileSync(f, 'utf8')).join('\n');

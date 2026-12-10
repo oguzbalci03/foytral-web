@@ -25,7 +25,7 @@ const copy = (rel) => {
     return;
   }
   fs.mkdirSync(path.dirname(dst), { recursive: true });
-  if (rel.endsWith('.html') || rel.endsWith('.xml') || rel.endsWith('.txt')) {
+  if (rel.endsWith('.html') || rel.endsWith('.xml') || rel.endsWith('.txt') || rel.endsWith('.json')) {
     let text = fs.readFileSync(src, 'utf8');
     for (const [k, v] of Object.entries(cfg)) if (k.startsWith('__')) text = text.split(k).join(String(v));
     const left = text.match(/__[A-Z][A-Z0-9_]+__/g);
@@ -33,7 +33,7 @@ const copy = (rel) => {
     fs.writeFileSync(dst, text);
   } else fs.copyFileSync(src, dst);
 };
-for (const rel of ['index.html', '404.html', 'robots.txt', 'sitemap.xml', 'assets', 'public-legal', 'dogrula']) copy(rel);
+for (const rel of ['index.html', '404.html', 'robots.txt', 'sitemap.xml', 'app-version.json', 'assets', 'public-legal', 'dogrula']) copy(rel);
 fs.writeFileSync(path.join(dist, 'CNAME'), new URL(cfg.__LEGAL_WEBSITE_URL__).hostname + '\n');
 fs.writeFileSync(path.join(dist, '.nojekyll'), '');
 console.log(`FOYTRAL web derlendi → dist/ (${cfgFile})`);
