@@ -5,13 +5,13 @@
     "minSupportedVersion": "3.94.2",
     "minSupportedVersionCode": 39420,
     "forceUpdate": false,
-    "releaseNotesTr": "FOYTRAL 4.2.2: Ana sayfada yeni günlük kadran, konuma göre anlık hava, havaya göre öneri ve haftalık özet kartları, daha büyük profil kapağı. Gece bildirimleri sabaha ertelenir.",
-    "releaseNotesEn": "FOYTRAL 4.2.2: New daily gauge on Home, live local weather, weather-based tips and a weekly recap card, a larger profile cover. Night notifications wait until morning.",
+    "releaseNotesTr": "FOYTRAL 4.3.14: Ana sayfada günlük halkalar (adım, egzersiz, hareket) ve su takibi; yeni Günlük etkinlik ekranı. Arkadaşlar sekmesinde arkadaş listesi, canlı koşanlar önde. Otomatik duraklamada canlı paylaşım kesilmiyor. Koşu kayıtların hesabına yedekleniyor. Arkadaş isteği bildirimleri ve daha sade görünüm.",
+    "releaseNotesEn": "FOYTRAL 4.3.14: Daily rings (steps, exercise, move) and water tracking on Home, plus a new Daily activity screen. Friends list on the Friends tab with live runners first. Live sharing stays on during auto-pause. Your runs are backed up to your account. Friend request notifications and a cleaner look.",
     "storeUrl": "https://play.google.com/store/apps/details?id=com.foytral.app"
   },
   "ios": {
     "latestVersion": "__APP_VERSION__",
     "latestVersionCode": __APP_VERSION_CODE__,
-    "releaseNotesTr": "FOYTRAL 4.2.2 yenilemesi."
+    "releaseNotesTr": "FOYTRAL 4.3.14 yenilemesi."
   }
 }
