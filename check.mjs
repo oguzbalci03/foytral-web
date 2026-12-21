@@ -40,7 +40,7 @@ for (const f of htmls) {
 }
 
 const css = fs.readFileSync(path.join(dist, 'assets/site.css'), 'utf8');
-for (const c of ['#060709', '#0E1013', '#16191E', '#252A33', '#D2FF00', '#F5F7FA', '#9CA3AF']) ok(css.toUpperCase().includes(c), `palet ${c}`);
+for (const c of ['#060709', '#0E1013', '#16191E', '#252A33', '#FF4D5A', '#F5F7FA', '#9CA3AF']) ok(css.toUpperCase().includes(c), `palet ${c}`);
 
 const textFiles = files.filter((f) => /\.(html|css|xml|txt|js)$/.test(f));
 const allText = textFiles.map((f) => fs.readFileSync(f, 'utf8')).join('\n');
